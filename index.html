@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stranger Things 5 Finale Countdown</title>
+    <style>
+        /* IMPORT FONT */
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap');
+
+        :root {
+            --neon-red: #ff1100;
+            --dark-red: #680505;
+            --bg-color: #050505;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Libre Baskerville', serif;
+            user-select: none;
+        }
+
+        /* CONTAINER FOR THE ZOOM EFFECT */
+        .intro-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: slowZoom 30s ease-out infinite alternate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* SHARED NEON TEXT STYLE */
+        .neon-text {
+            line-height: 1;
+            letter-spacing: -2px;
+            -webkit-text-stroke: 2px var(--neon-red);
+            text-stroke: 2px var(--neon-red);
+            color: transparent; 
+            text-shadow: 
+                0 0 10px var(--dark-red),
+                0 0 20px var(--dark-red),
+                0 0 40px var(--neon-red),
+                0 0 80px var(--neon-red);
+        }
+
+        /* TITLE: STRANGER THINGS 5 */
+        .show-title {
+            font-size: 5vw;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        /* TITLE: FINALE */
+        .episode-title {
+            font-size: 4vw;
+            margin-top: 15px;
+            letter-spacing: 5px; /* Wider spacing for "FINALE" looks dramatic */
+        }
+
+        /* THE CLOCK */
+        #countdown {
+            font-size: 10vw; /* Slightly smaller to fit the new text */
+            letter-spacing: -5px;
+            margin: 10px 0;
+        }
+
+        /* LABELS (HOURS, MINS, SECS) */
+        .labels {
+            font-size: 1.2vw;
+            letter-spacing: 0.8vw;
+            margin-bottom: 20px;
+            color: var(--neon-red);
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--neon-red);
+            opacity: 0.8;
+        }
+
+        /* UPPER AND LOWER BARS */
+        .bar {
+            width: 100vw;
+            height: 4px;
+            background: var(--neon-red);
+            box-shadow: 0 0 20px var(--neon-red);
+            opacity: 0.8;
+        }
+        
+        .top-bar {
+            margin-bottom: 20px;
+            animation: barDrift 10s ease-in-out infinite alternate;
+        }
+
+        .bottom-bar {
+            width: 80vw;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            animation: barDrift 12s ease-in-out infinite alternate-reverse;
+        }
+
+        /* --- VISUAL FX --- */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            animation: grainFlicker 0.2s infinite;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 40%, black 150%);
+            z-index: 8;
+            pointer-events: none;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes barDrift {
+            0% { transform: scaleX(1); opacity: 0.6; }
+            100% { transform: scaleX(1.1); opacity: 1; }
+        }
+
+        @keyframes grainFlicker {
+            0% { transform: translate(0,0); }
+            10% { transform: translate(-5%,-5%); }
+            20% { transform: translate(-10%,5%); }
+            30% { transform: translate(5%,-10%); }
+            40% { transform: translate(-5%,15%); }
+            50% { transform: translate(-10%,5%); }
+            60% { transform: translate(15%,0); }
+            70% { transform: translate(0,10%); }
+            80% { transform: translate(-15%,0); }
+            90% { transform: translate(10%,5%); }
+            100% { transform: translate(5%,0); }
+        }
+
+        .flicker {
+            animation: textFlicker 4s infinite;
+        }
+
+        @keyframes textFlicker {
+            0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+                opacity: 1;
+                text-shadow: 
+                0 0 10px var(--dark-red),
+                0 0 20px var(--dark-red),
+                0 0 40px var(--neon-red),
+                0 0 80px var(--neon-red);
+            }
+            20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+                opacity: 0.4;
+                text-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+
+    <div class="intro-container">
+        <div class="show-title neon-text">STRANGER THINGS 5</div>
+
+        <div class="bar top-bar"></div>
+
+        <div id="countdown" class="neon-text flicker">00:00:00</div>
+
+        <div class="labels">
+            HOURS &nbsp;&nbsp; MINUTES &nbsp;&nbsp; SECONDS
+        </div>
+        
+        <div class="bar bottom-bar"></div>
+        
+        <div class="episode-title neon-text">FINALE</div>
+    </div>
+
+    <script>
+        // Set target: Dec 31, 2025 @ 19:00:00 (7 PM) CST (UTC-06:00)
+        // ISO 8601 format ensures the timezone is fixed to CST regardless of the user's local computer time
+        const targetDate = new Date("2025-12-31T19:00:00-06:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                // When timer ends, you can change text here (e.g., "NOW STREAMING")
+                document.getElementById("countdown").innerHTML = "00:00:00";
+                return;
+            }
+
+            // Calculate time components
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Add leading zeros
+            const h = hours < 10 ? "0" + hours : hours;
+            const m = minutes < 10 ? "0" + minutes : minutes;
+            const s = seconds < 10 ? "0" + seconds : seconds;
+
+            document.getElementById("countdown").innerHTML = `${h}:${m}:${s}`;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); 
+    </script>
+</body>
+</html>
